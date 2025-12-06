@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sriram Ramanadham | UI/UX & Frontend Designer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Portfolio of Sriram Ramanadham - UI/UX & Frontend Designer" />
+  <style>
+    :root {
+      --bg: #050816;
+      --header-offset: 84px;
+      --bg-alt: #0b1020;
+      --card: #111827;
+      --accent: #6366f1;
+      --accent-soft: rgba(99,102,241,0.12);
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --border: #1f2933;
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 18px 40px rgba(15,23,42,0.45);
+      --shadow-subtle: 0 10px 30px rgba(15,23,42,0.6);
+      --transition-fast: 0.18s ease-out;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 55%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Accessibility: visible skip-link and focus styles */
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .skip-link:focus {
+      left: 12px;
+      top: 12px;
+      width: auto;
+      height: auto;
+      padding: 8px 12px;
+      background: #ffffff;
+      color: #000000;
+      border-radius: 6px;
+      z-index: 9999;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid rgba(99,102,241,0.92);
+      outline-offset: 2px;
+      box-shadow: 0 6px 22px rgba(99,102,241,0.12);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Layout */
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 20px 60px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to bottom, rgba(2,6,23,0.96), rgba(2,6,23,0.64), transparent);
+      border-bottom: 1px solid rgba(148,163,184,0.16);
+    }
+
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 20% 0, #f97316, #6366f1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      color: white;
+      box-shadow: 0 12px 25px rgba(99,102,241,0.65);
+    }
+
+    .nav-title {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .nav-title h1 {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-title span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      padding: 6px 0;
+      border-bottom: 1px solid transparent;
+      transition: color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    /* Provide explicit labels for navigation links for screen readers */
+    .nav-links a[aria-label] {
+      text-decoration-skip-ink: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      border-color: rgba(148,163,184,0.6);
+      transform: translateY(-1px);
+    }
+
+    .nav-cta {
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(129,140,248,0.7);
+      background: linear-gradient(to right, rgba(37,99,235,0.25), rgba(129,140,248,0.25));
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #e5e7eb;
+      box-shadow: var(--shadow-subtle);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), background 0.18s ease-out;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px) translateX(1px);
+      box-shadow: 0 18px 40px rgba(30,64,175,0.8);
+      background: linear-gradient(to right, rgba(59,130,246,0.45), rgba(129,140,248,0.45));
+    }
+
+    .nav-cta span {
+      font-size: 15px;
+    }
+
+    /* Hero */
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.4fr);
+      gap: 32px;
+      padding-top: 40px;
+      padding-bottom: 40px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px 4px 4px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.4);
+      margin-bottom: 14px;
+    }
+
+    .hero-tag-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 25% 0, #22c55e, #16a34a);
+      box-shadow: 0 0 0 5px rgba(34,197,94,0.25);
+    }
+
+    .hero-tag-text {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hero h2 {
+      font-size: clamp(2.1rem, 3.1vw, 2.8rem);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .hero h2 span {
+      background: linear-gradient(to right, #6366f1, #f97316);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 18px;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .pill {
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148,163,184,0.35);
+      color: #e5e7eb;
+      background: radial-gradient(circle at top left, rgba(99,102,241,0.18), rgba(15,23,42,0.9));
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      border: none;
+      /* keep browser focus outline; custom focus handled with :focus-visible */
+      background: linear-gradient(135deg, #4f46e5, #8b5cf6);
+      color: #f9fafb;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1.5px) translateX(1px);
+      filter: brightness(1.08);
+      box-shadow: 0 18px 45px rgba(88,80,236,0.9);
+    }
+
+    .btn-ghost {
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148,163,184,0.45);
+      background: rgba(15,23,42,0.75);
+      font-size: 13px;
+      color: #e5e7eb;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15,23,42,0.95);
+      border-color: rgba(148,163,184,0.9);
+      transform: translateY(-1px);
+    }
+
+    .hero-right {
+      position: relative;
+    }
+
+    .hero-card {
+      border-radius: 26px;
+      padding: 18px 18px 18px;
+      background: radial-gradient(circle at top left, rgba(99,102,241,0.22), rgba(15,23,42,0.95));
+      border: 1px solid rgba(148,163,184,0.45);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 12px;
+    }
+
+    .hero-card-title {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .hero-card-title span:nth-child(1) {
+      font-size: 12px;
+      color: rgba(209,213,219,0.9);
+    }
+
+    .hero-card-title span:nth-child(2) {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .hero-card-badge {
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(129,140,248,0.9);
+      color: rgba(209,213,219,0.94);
+    }
+
+    .hero-card-body {
+      font-size: 12px;
+      color: rgba(209,213,219,0.9);
+      margin-bottom: 12px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .hero-tag-chip {
+      font-size: 11px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.4);
+      background: rgba(15,23,42,0.85);
+    }
+
+    .hero-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #c7d2fe;
+      margin-top: 2px;
+    }
+
+    .hero-orbit {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .hero-orbit-dot {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #f97316;
+      box-shadow: 0 0 18px rgba(249,115,22,0.9);
+      opacity: 0.7;
+    }
+
+    .hero-orbit-dot.dot-1 { top: 12%; right: 8%; }
+    .hero-orbit-dot.dot-2 { bottom: 14%; left: 12%; background: #22c55e; box-shadow: 0 0 18px rgba(34,197,94,0.9); }
+
+    /* Sections */
+
+    section {
+      margin-top: 32px;
+      scroll-margin-top: calc(var(--header-offset) + 8px);
+    }
+
+    /* Ensure direct fragment links aren't hidden under the sticky header */
+    [id] {
+      scroll-margin-top: calc(var(--header-offset) + 8px);
+    }
+
+    .section-label {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .section-title-row {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .section-title-row h3 {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 420px;
+    }
+
+    /* Skills */
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .badge-card {
+      padding: 12px 14px;
+      border-radius: var(--radius-lg);
+      background: rgba(15,23,42,0.86);
+      border: 1px solid rgba(30,64,175,0.7);
+      box-shadow: var(--shadow-subtle);
+      font-size: 13px;
+    }
+
+    .badge-card h4 {
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .badge-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge-chip {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.45);
+      color: var(--muted);
+    }
+
+    /* === PROJECT / POSTER THUMBNAILS === */
+
+    .project-thumb {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: radial-gradient(circle at top, rgba(148,163,184,0.18), rgba(15,23,42,0.95));
+      border: 1px solid rgba(30,64,175,0.7);
+      margin-bottom: 10px;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: rgba(226,232,240,0.7);
+    }
+
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .poster-thumb {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: radial-gradient(circle at top, rgba(148,163,184,0.18), rgba(15,23,42,0.95));
+      border: 1px solid rgba(30,64,175,0.7);
+      margin-bottom: 8px;
+      aspect-ratio: 4 / 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: rgba(226,232,240,0.7);
+    }
+
+    .poster-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Projects */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .project-card {
+      border-radius: 20px;
+      background: rgba(15,23,42,0.86);
+      border: 1px solid rgba(30,64,175,0.7);
+      padding: 14px 14px 12px;
+      box-shadow: var(--shadow-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top left, rgba(129,140,248,0.2), transparent 60%);
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+      pointer-events: none;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px) translateX(1px);
+      box-shadow: 0 20px 45px rgba(15,23,42,0.9);
+      border-color: rgba(129,140,248,0.9);
+    }
+
+    .project-card:hover::before {
+      opacity: 1;
+    }
+
+    .project-pill-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .project-pill {
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.5);
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .project-tagline {
+      font-size: 11px;
+      color: rgba(129,140,248,0.95);
+    }
+
+    .project-card h4 {
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+
+    .project-desc {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .project-meta {
+      font-size: 11px;
+      color: #e5e7eb;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .project-meta span {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(55,65,81,0.9);
+    }
+
+    .project-footer {
+      margin-top: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #c7d2fe;
+      position: relative;
+      z-index: 2;
+    }
+
+    .project-link span {
+      font-size: 14px;
+    }
+
+    /* Posters */
+
+    .posters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .poster-card {
+      border-radius: 18px;
+      padding: 10px 12px 12px;
+      background: rgba(15,23,42,0.9);
+      border: 1px solid rgba(148,163,184,0.5);
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .poster-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-subtle);
+      border-color: rgba(129,140,248,0.9);
+    }
+
+    .poster-label {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .poster-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #c7d2fe;
+    }
+
+    /* Contact */
+
+    .contact-card {
+      margin-top: 14px;
+      padding: 16px 16px 18px;
+      border-radius: 20px;
+      background: rgba(15,23,42,0.92);
+      border: 1px solid rgba(148,163,184,0.6);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .contact-left {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 380px;
+    }
+
+    .contact-left strong {
+      color: #e5e7eb;
+    }
+
+    .contact-right {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      align-items: flex-start;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .contact-key {
+      color: var(--muted);
+      width: 60px;
+      font-size: 12px;
+    }
+
+    .contact-value a {
+      color: #e5e7eb;
+      border-bottom: 1px dashed rgba(148,163,184,0.8);
+    }
+
+    footer {
+      margin-top: 32px;
+      font-size: 11px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    footer span {
+      color: #e5e7eb;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-right {
+        order: -1;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding-top: 28px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .page {
+        padding-inline: 16px;
+      }
+      .hero-card {
+        border-radius: 22px;
+      }
+      .contact-card {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <header>
+    <nav class="nav">
+      <div class="nav-left">
+        <div class="logo-circle">S</div>
+        <div class="nav-title">
+          <h1>Sriram Ramanadham</h1>
+          <span>UI/UX & Frontend Designer</span>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#about" aria-label="Jump to About section">About</a>
+        <a href="#skills" aria-label="Jump to Skills section">Skills</a>
+        <a href="#uiwork" aria-label="Jump to UI and UX work section">UI Work</a>
+        <a href="#web" aria-label="Jump to Web projects section">Websites</a>
+        <a href="#posters" aria-label="Jump to Posters and visuals section">Posters</a>
+      </div>
+      <a href="#contact" class="nav-cta">
+        <span>Let’s collaborate</span> →
+      </a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page">
+    <!-- HERO -->
+    <section class="hero" id="about">
+      <div class="hero-left">
+        <div class="hero-tag">
+          <div class="hero-tag-dot"></div>
+          <div class="hero-tag-text">
+            Available for freelance & internship opportunities
+          </div>
+        </div>
+        <h2>Designing clean, practical <span>digital experiences.</span></h2>
+        <p class="hero-sub">
+          I’m Sriram, a student UI/UX & frontend designer who loves turning rough ideas into
+          clear interfaces. From Instagram-inspired UI to real websites deployed on Vercel,
+          I focus on usable, minimal and consistent design.
+        </p>
+
+        <div class="hero-pills">
+          <div class="pill">UI/UX Design</div>
+          <div class="pill">Figma & Prototyping</div>
+          <div class="pill">React & Frontend</div>
+          <div class="pill">Posters & Visual Design</div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#uiwork" class="btn-primary">
+            View my work
+            <span>↗</span>
+          </a>
+          <a href="#contact" class="btn-ghost">
+            Contact me
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <div class="hero-card-title">
+              <span>Featured UI</span>
+              <span>Instagram UI Design</span>
+            </div>
+            <div class="hero-card-badge">My best design work</div>
+          </div>
+          <p class="hero-card-body">
+            A modern reinterpretation of Instagram with cleaner spacing, visual hierarchy
+            and interaction-ready layouts — designed end-to-end in Figma.
+          </p>
+          <div class="hero-tags">
+            <span class="hero-tag-chip">Mobile UI</span>
+            <span class="hero-tag-chip">Figma Prototype</span>
+            <span class="hero-tag-chip">Product Thinking</span>
+          </div>
+          <a class="hero-link" href="https://www.figma.com/design/RnPHVTjZQRb5jJjkec0IUo/Instagram-?node-id=0-1&t=T13chvZVp2jtbwZE-1" target="_blank" rel="noopener noreferrer">
+            Open Figma file
+            <span>↗</span>
+          </a>
+          <div class="hero-orbit">
+            <div class="hero-orbit-dot dot-1"></div>
+            <div class="hero-orbit-dot dot-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-label">Skills</div>
+      <div class="section-title-row">
+        <h3>What I work with</h3>
+        <p class="section-sub">
+          From Figma prototypes to live sites on Vercel, I care about both the interface
+          and how it feels in the browser.
+        </p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="badge-card">
+          <h4>Design</h4>
+          <div class="badge-chips">
+            <span class="badge-chip">UI Design (Web & Mobile)</span>
+            <span class="badge-chip">Wireframing</span>
+            <span class="badge-chip">Prototyping</span>
+            <span class="badge-chip">Design Systems</span>
+          </div>
+        </div>
+        <div class="badge-card">
+          <h4>Tools</h4>
+          <div class="badge-chips">
+            <span class="badge-chip">Figma</span>
+            <span class="badge-chip">Canva</span>
+            <span class="badge-chip">VS Code</span>
+            <span class="badge-chip">Git & GitHub</span>
+          </div>
+        </div>
+        <div class="badge-card">
+          <h4>Development</h4>
+          <div class="badge-chips">
+            <span class="badge-chip">HTML, CSS, JavaScript</span>
+            <span class="badge-chip">React</span>
+            <span class="badge-chip">Responsive Design</span>
+            <span class="badge-chip">Vercel Deployment</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UI WORK -->
+    <section id="uiwork">
+      <div class="section-label">UI & UX</div>
+      <div class="section-title-row">
+        <h3>Interface & product design</h3>
+        <p class="section-sub">
+          Selected UI/UX work including app redesigns and platform flows, focused on clarity
+          and intuitive navigation.
+        </p>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Instagram UI -->
+        <article class="project-card">
+          <div class="project-thumb">
+            <!-- Replace with your actual screenshot file -->
+            <img src="insta.png" alt="Instagram UI Redesign - Figma Screenshot" loading="lazy" />
+          </div>
+          <div class="project-pill-row">
+            <span class="project-pill">Mobile · UI Design</span>
+            <span class="project-tagline">Best UI work</span>
+          </div>
+          <h4>Instagram UI Redesign</h4>
+          <p class="project-desc">
+            A cleaner, minimal interpretation of the Instagram experience with improved
+            visual hierarchy and consistent spacing while keeping the familiar brand feel.
+          </p>
+          <div class="project-meta">
+            <span>Figma</span>
+            <span>Multi-screen flow</span>
+            <span>Interaction-ready layouts</span>
+          </div>
+          <div class="project-footer">
+            <a class="project-link" aria-label="Open Instagram UI Figma file (opens in new tab)" href="https://www.figma.com/design/RnPHVTjZQRb5jJjkec0IUo/Instagram-?node-id=0-1&t=T13chvZVp2jtbwZE-1" target="_blank" rel="noopener noreferrer">
+              <span>↗</span> View Figma design
+            </a>
+          </div>
+        </article>
+
+        <!-- GUVI UI/UX Test -->
+        <article class="project-card">
+          <div class="project-thumb">
+            <!-- Replace with GUVI test screenshot -->
+            <img src="guvi.png" alt="GUVI UI/UX Test - Figma Prototype" loading="lazy" />
+          </div>
+          <div class="project-pill-row">
+            <span class="project-pill">Web · UI/UX Test</span>
+            <span class="project-tagline">Platform flow</span>
+          </div>
+          <h4>GUVI Learning Platform – UI/UX Test</h4>
+          <p class="project-desc">
+            A UI/UX assignment focused on structuring a learning platform with clear
+            navigation, card-based content and strong CTAs for enrol & continue learning.
+          </p>
+          <div class="project-meta">
+            <span>Figma Prototype</span>
+            <span>Web UI</span>
+            <span>Student-centric flows</span>
+          </div>
+          <div class="project-footer">
+            <a class="project-link" aria-label="Open GUVI prototype in Figma (opens in new tab)" href="https://www.figma.com/proto/Fs1lWVrXuy7DgQG8Dj8YPx/GUVI?node-id=2-3&t=hBnaFdmFK4CJ81da-1" target="_blank" rel="noopener noreferrer">
+              <span>↗</span> View prototype
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- WEB PROJECTS -->
+    <section id="web">
+      <div class="section-label">Web · Frontend</div>
+      <div class="section-title-row">
+        <h3>Web experiences I’ve built</h3>
+        <p class="section-sub">
+          Designs that don’t just stay in Figma — these are live, responsive websites
+          deployed and ready to use.
+        </p>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Beauty Saloon -->
+        <article class="project-card">
+          <div class="project-thumb">
+            <!-- Replace with Beauty Saloon website screenshot -->
+            <img src="abida.png" alt="Beauty Saloon Website Screenshot" loading="lazy" />
+          </div>
+          <div class="project-pill-row">
+            <span class="project-pill">Landing Page</span>
+            <span class="project-tagline">Best website design</span>
+          </div>
+          <h4>Beauty Saloon Website</h4>
+          <p class="project-desc">
+            A polished salon landing page with an elegant hero, service highlights and
+            booking-focused structure tailored for beauty and self-care brands.
+          </p>
+          <div class="project-meta">
+            <span>Responsive layout</span>
+            <span>Conversion-focused</span>
+            <span>Deployed on Vercel</span>
+          </div>
+          <div class="project-footer">
+            <a class="project-link" aria-label="Visit Beauty Saloon live site (opens in new tab)" href="https://sabi-sample.vercel.app/" target="_blank" rel="noopener noreferrer">
+              <span>↗</span> Visit live site
+            </a>
+          </div>
+        </article>
+
+        <!-- Sahayak-AI -->
+        <article class="project-card">
+          <div class="project-thumb">
+            <!-- Replace with Sahayak-AI website screenshot -->
+            <img src="sahyaak.png" alt="Sahayak-AI Website Screenshot" loading="lazy" />
+          </div>
+          <div class="project-pill-row">
+            <span class="project-pill">Product Site</span>
+            <span class="project-tagline">AI co-teacher concept</span>
+          </div>
+          <h4>Sahayak-AI – EdTech Concept Site</h4>
+          <p class="project-desc">
+            A startup-style site that explains Sahayak-AI, an AI co-teacher idea, with
+            sections for benefits, use-cases and calls-to-action for students and teachers.
+          </p>
+          <div class="project-meta">
+            <span>Product storytelling</span>
+            <span>EdTech design</span>
+            <span>Frontend implementation</span>
+          </div>
+          <div class="project-footer">
+            <a class="project-link" aria-label="Visit Sahayak-AI live site (opens in new tab)" href="https://sahayak-ai-gamma.vercel.app/" target="_blank" rel="noopener noreferrer">
+              <span>↗</span> Visit live site
+            </a>
+          </div>
+        </article>
+
+        <!-- Personal Portfolio -->
+        <article class="project-card">
+          <div class="project-thumb">
+            <!-- Replace with personal portfolio screenshot -->
+            <img src="port.png" alt="Personal Portfolio Website Screenshot" loading="lazy" />
+          </div>
+          <div class="project-pill-row">
+            <span class="project-pill">Personal</span>
+            <span class="project-tagline">Portfolio hub</span>
+          </div>
+          <h4>Personal Website</h4>
+          <p class="project-desc">
+            A simple, clean portfolio site created to showcase projects, skills and contact
+            details — the central hub for my design and development work.
+          </p>
+          <div class="project-meta">
+            <span>Self-branding</span>
+            <span>React/Frontend</span>
+            <span>Vercel</span>
+          </div>
+          <div class="project-footer">
+            <a class="project-link" aria-label="Visit personal portfolio site (opens in new tab)" href="https://sriramramanadham.vercel.app/" target="_blank" rel="noopener noreferrer">
+              <span>↗</span> Visit my site
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- POSTERS -->
+    <section id="posters">
+      <div class="section-label">Visual Design</div>
+      <div class="section-title-row">
+        <h3>Posters & social creatives</h3>
+        <p class="section-sub">
+          Canva-based visual design work exploring typography, color and composition for
+          different use-cases.
+        </p>
+      </div>
+
+      <div class="posters-grid">
+        <article class="poster-card">
+          <div class="poster-thumb">
+            <!-- Replace with Poster 1 screenshot -->
+            <img src="Beige and Orange Illustrated Fashion Show Announcement Poster Portrait.png" alt="Poster 1 Design" loading="lazy" />
+          </div>
+          <div class="poster-label">Poster 01 · Event / Announcement</div>
+          <p>Bold title, high contrast and clear visual hierarchy for quick attention.</p>
+          <a class="poster-link" href="https://www.canva.com/design/DAGe4xYimIg/QXysIXDE5Z-w3i7WlgbqPQ/edit?utm_content=DAGe4xYimIg&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" rel="noopener noreferrer">
+            <span>↗</span> View in Canva
+          </a>
+        </article>
+
+        <article class="poster-card">
+          <div class="poster-thumb">
+            <!-- Replace with Poster 2 screenshot -->
+            <img src="Pondicherry.png" alt="Poster 2 Design" loading="lazy" />
+          </div>
+          <div class="poster-label">Poster 02 · Promotional / Campaign</div>
+          <p>Balanced use of icons, text and whitespace to keep messaging easy to scan.</p>
+          <a class="poster-link" href="https://www.canva.com/design/DAGEjHDdAP0/M6e34gfJrILLSf-iYXJBnQ/edit?utm_content=DAGEjHDdAP0&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" rel="noopener noreferrer">
+            <span>↗</span> View in Canva
+          </a>
+        </article>
+
+        <article class="poster-card">
+          <div class="poster-thumb">
+            <!-- Replace with Poster 3 screenshot -->
+            <img src="Sabi.jpg" alt="Poster 3 Design" loading="lazy" />
+          </div>
+          <div class="poster-label">Poster 03 · Informational / Branding</div>
+          <p>Typography-led layout guiding the viewer step-by-step through content.</p>
+          <a class="poster-link" href="https://www.canva.com/design/DAGUl5detrk/xWkZPQE_Cy0-OjMj6-pwlQ/edit?utm_content=DAGUl5detrk&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" rel="noopener noreferrer">
+            <span>↗</span> View in Canva
+          </a>
+        </article>
+
+        <article class="poster-card">
+          <div class="poster-thumb">
+            <!-- Replace with Poster 4 screenshot -->
+            <img src="Let.png" alt="Poster 4 Design" loading="lazy" />
+          </div>
+          <div class="poster-label">Poster 04 · Creative Visual</div>
+          <p>Experimenting with color and composition while maintaining a consistent feel.</p>
+          <a class="poster-link" href="https://www.canva.com/design/DAGnfgezClw/l8HAo_dnDu-uLW3ICaNyDQ/edit?utm_content=DAGnfgezClw&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton" target="_blank" rel="noopener noreferrer">
+            <span>↗</span> View in Canva
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-label">Contact</div>
+      <div class="section-title-row">
+        <h3>Let’s build something</h3>
+        <p class="section-sub">
+          Open to internships, freelance UI/UX work and frontend collaborations — especially
+          around edtech, tools, and product interfaces.
+        </p>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-left">
+          <strong>Have a project or idea?</strong> Share a brief description, links (if any),
+          and timelines — I’ll respond with how I can help from a design and frontend perspective.
+        </div>
+        <div class="contact-right">
+          <div class="contact-row">
+            <div class="contact-key">Email</div>
+            <div class="contact-value">
+              <!-- TODO: replace with your real email -->
+              <a href="mailto:sriramramanadham355@gmail.com">sriramramanadham355@gmail.com</a>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-key">Portfolio</div>
+            <div class="contact-value">
+              <a href="https://sriramramanadham.vercel.app/" target="_blank" rel="noopener noreferrer">
+                sriramramanadham.vercel.app
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> <span>Sriram Ramanadham</span> · Designed & coded with care.
+    </footer>
+  </main>
+
+  <script>
+    // Set current year in footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+  <script>
+    (function () {
+      'use strict';
+
+      // Ensure external links opened in new tab include safe rel attributes
+      document.querySelectorAll('a[target="_blank"]').forEach(function (a) {
+        var rel = a.getAttribute('rel') || '';
+        if (!/noopener/.test(rel)) {
+          rel = (rel + ' noopener noreferrer').trim();
+          a.setAttribute('rel', rel);
+          console.info('Updated rel for external link to include noopener:', a.href);
+        }
+      });
+
+      // Check anchors for missing href or accessible name and add aria-label when safe
+      document.querySelectorAll('a').forEach(function (a) {
+        var href = a.getAttribute('href');
+        var text = (a.textContent || '').trim();
+        var aria = a.getAttribute('aria-label');
+
+        if (!href || href.trim() === '') {
+          console.warn('Accessibility: anchor missing href attribute:', a);
+        }
+
+        // If link has almost no visible text and no aria-label, try to infer one
+        if ((!text || text.length < 2) && !aria) {
+          var title = a.getAttribute('title');
+          var img = a.querySelector('img');
+          var alt = img && img.getAttribute('alt');
+          var inferred = title || alt;
+          if (inferred) {
+            a.setAttribute('aria-label', inferred);
+            console.info('Added aria-label to icon-only link:', inferred, a);
+          } else {
+            // Avoid making damaging changes to real links; add a generic label so screen readers have something
+            a.setAttribute('aria-label', a.href || 'link');
+            console.warn('Added generic aria-label to link missing accessible name:', a);
+          }
+        }
+      });
+
+      // Find interactive elements that rely on onclick but are not focusable, make them keyboard-focusable
+      document.querySelectorAll('[onclick]').forEach(function (el) {
+        var tag = el.tagName.toLowerCase();
+        if (tag !== 'a' && tag !== 'button') {
+          if (!el.hasAttribute('tabindex')) {
+            el.setAttribute('tabindex', '0');
+            console.info('Made element with onclick focusable (tabindex=0):', el);
+          }
+          if (!el.getAttribute('role')) {
+            el.setAttribute('role', 'button');
+            console.info('Added role="button" to element with onclick:', el);
+          }
+        }
+      });
+
+      console.info('Accessibility checks completed. See console warnings for issues needing manual review.');
+    })();
+  </script>
+</body>
+</html>
